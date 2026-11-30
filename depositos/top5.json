@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-11-23T08:41:55+01:00",
- "fechaTexto": "lunes 23 de noviembre",
+ "actualizado": "2026-11-30T08:42:27+01:00",
+ "fechaTexto": "lunes 30 de noviembre",
  "estado": "ok",
  "top": [],
  "anteriores": [
@@ -35,7 +35,9 @@
  ],
  "fuentes": [
   "helpmycash.com",
-  "rankia.com"
+  "rankia.com",
+  "wizink.es",
+  "myinvestor.es"
  ],
- "nota": "Hoy no se ha podido actualizar el ranking: en esta revisión automática no estaba disponible la herramienta para abrir páginas web, y las búsquedas solo devolvían títulos de artículos, sin las condiciones completas de cada depósito. Entre esos títulos, Rankia anunciaba que WiZink ha activado un depósito al 3,30 % TAE a 18 meses por Black Friday, y que SME Bank y Mano Bank pagan un 3,40 % a un año (estos dos son bancos lituanos sin IBAN español, así que no entrarían). Para no publicar datos sin verificar (TIN, importes y condiciones), el ranking queda vacío hasta la próxima revisión."
+ "nota": "Hoy tampoco se ha podido actualizar el ranking: en esta revisión automática no estaba disponible la herramienta para abrir páginas web, y las búsquedas solo devolvían títulos de artículos y páginas, sin fecha y sin las condiciones de cada depósito (TAE vigente, TIN, importes y requisitos). Entre esos títulos, Rankia seguía anunciando que WiZink ofrece un 3,30 % TAE a 18 meses por Black Friday, y que SME Bank y Mano Bank pagan un 3,40 % a un año (estos dos son bancos lituanos sin IBAN español, así que no entrarían). También aparecían notas de prensa de MyInvestor con depósitos al 3 % TAE a 6 y 12 meses, pero sin fecha que confirme que siguen vigentes. Para no publicar datos sin verificar, el ranking queda vacío hasta la próxima revisión."
 }
