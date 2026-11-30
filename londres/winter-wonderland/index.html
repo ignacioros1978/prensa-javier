@@ -49,6 +49,29 @@ svg.map{display:block;width:100%;height:auto;touch-action:manipulation}
 .src{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.45}
 .src a{color:#b9cbff}
 @media (max-width:360px){.btns{grid-template-columns:1fr}}
+
+.ofi{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;min-height:60px;border-radius:16px;border:2px solid #22c55e;background:linear-gradient(135deg,#14532d,#166534);color:#fff;font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer}
+.ofi small{display:block;font-size:13px;font-weight:600;color:#bbf7d0;margin-top:2px}
+.ofi .ic{font-size:28px}
+#ofiv{position:fixed;inset:0;z-index:50;background:#0b1630;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#ofiv[hidden]{display:none}
+#ofiv .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#0b1630;border-bottom:1px solid var(--line)}
+#ofiv .top b{flex:1;font-size:18px;font-weight:900}
+#ofiv .x{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#fff;color:#0f172a;font-size:24px;font-weight:900;cursor:pointer}
+#ofiv .in{max-width:900px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-inset-bottom))}
+.zbar{display:flex;gap:8px;margin-bottom:8px}
+.zbar button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.mscroll{overflow:auto;border-radius:14px;border:1px solid var(--line);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.mscroll img{display:block;width:100%;height:auto}
+.gf{margin-top:14px;background:#dcfce7;color:#14532d;border:3px solid #16a34a;border-radius:16px;padding:14px}
+.gf h3{margin:0 0 6px;font-size:19px;font-weight:900}
+.gf p,.gf li{margin:4px 0;font-size:15px;line-height:1.45}
+.gf a{color:#166534;font-weight:800}
+.zl{margin-top:14px;background:#fff;color:#0f172a;border-radius:16px;padding:6px 14px 12px}
+.zl h3{margin:12px 0 4px;font-size:17px;font-weight:900;display:flex;gap:8px;align-items:center}
+.zl h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.zl p{margin:0;font-size:15px;line-height:1.5;color:#334155}
+.zl p b{color:#0f172a}
 </style>
 <style>html.embed .back{display:none !important}html.embed h1{padding-right:64px}</style>
 <script>if(window.self!==window.top||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
@@ -60,6 +83,7 @@ svg.map{display:block;width:100%;height:auto;touch-action:manipulation}
   <p class="sub">Mapa de zonas y puertas · Día 3 · lunes 7 de diciembre, desde las 15:00</p>
   <div class="when"><span>🕙 Hasta las 22:00</span><span>🎟️ Entrada con franja reservada</span><span>🚪 Vuestra puerta: Azul (sur)</span></div>
 
+  <button type="button" class="ofi" id="ofiBtn"><span class="ic">🗺️</span><span>Mapa oficial 2026 · atracciones · sin gluten<small>El mapa de Winter Wonderland, todo lo que hay en cada zona y dónde comer sin gluten</small></span></button>
   <div class="mapbox">
     <svg class="map" id="map" viewBox="0 0 400 440" role="img" aria-label="Esquema de Winter Wonderland con sus ocho zonas y cuatro puertas">
       <defs>
@@ -170,6 +194,55 @@ function pick(id){sel=id;const z=Z.find(x=>x.id===id),g=G[z.g];
 function pickGate(k){const g=G[k],zs=Z.filter(z=>z.g===k);
   document.querySelectorAll('.zone').forEach(n=>n.classList.toggle('on',zs.some(z=>z.id===n.dataset.z)));
   show('<h2 id="popT"><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:'+g.c+'"></span>'+g.n+' · '+g.p+'</h2><ul><li><b>Metro más cercano:</b> '+g.t+'</li><li><b>Zonas al lado:</b> '+zs.map(z=>z.e+' '+z.n).join(' y ')+'</li></ul>'+(k==='blue'?'<div class="fam">👉 Es la vuestra: llegáis andando desde Harrods por Hyde Park Corner.</div>':'')+'<div class="warn">Las estaciones más cercanas se llenan mucho y a veces las cierran por seguridad.</div>');document.querySelector('.mapbox').scrollIntoView({behavior:'smooth',block:'center'});}
+})();
+</script>
+<div id="ofiv" hidden role="dialog" aria-label="Mapa oficial de Winter Wonderland 2026">
+  <div class="top"><b>🗺️ Mapa oficial 2026</b><button type="button" class="x" id="ofiX" aria-label="Cerrar">✕</button></div>
+  <div class="in">
+    <div class="zbar"><button type="button" data-z="-1">➖ Alejar</button><button type="button" data-z="1">➕ Acercar</button></div>
+    <div class="mscroll" id="mscroll"><img id="ofiImg" src="mapa-oficial-2026.jpg" alt="Mapa oficial de Hyde Park Winter Wonderland 2026 con las zonas, las atracciones numeradas y los servicios; Market Square está marcada en verde como zona sin gluten"></div>
+    <p class="note">Con los dedos o con los botones se puede ampliar. En el cuadro «Key» de la derecha están los símbolos: aseos, aseo adaptado, cambiador de bebé, primeros auxilios (cruz), agua y cargador de móvil.</p>
+
+    <div class="gf">
+      <h3>🌾 Comer sin gluten</h3>
+      <p><b>Zona marcada en el mapa: Market Square</b> (círculo verde). Ahí está <b>Wok Boy</b>, que tiene opciones sin gluten: fideos y pollo frito coreano.</p>
+      <ul>
+        <li>Cada puesto indica sus opciones sin gluten en la web oficial, que tiene un filtro para verlas: <a href="https://hydeparkwinterwonderland.com/street-food/?diet=gluten-free-options" target="_blank" rel="noopener">puestos con opciones sin gluten</a>.</li>
+        <li>Para celíacos: es una feria con muchísimo trasiego; una «opción sin gluten» no garantiza que no haya contaminación. Preguntad siempre en el puesto.</li>
+        <li>Suelen ser seguros las castañas asadas, el café y el té. Gofres, dónuts, pretzels, churros y casi todo lo de feria llevan trigo.</li>
+      </ul>
+    </div>
+
+    <div class="zl">
+      <h3><i style="background:#ef4444"></i>🎅 Santa Land (norte)</h3>
+      <p><b>Para Antonio y los peques:</b> Santa's Grotto (conocer a Santa), The Elves' Workshop, Winter Wonderland Parade y la atracción The Time Machine. <b>Comer:</b> Jingle Bell Bistro, el mercado de comida para niños; Lucky Gyros, Smash Patties y Chocofruit.</p>
+      <h3><i style="background:#a78bfa"></i>✨ Luminarie Lane (norte)</h3>
+      <p>Los arcos de luces y el Luminarie Market (regalos artesanos). <b>Bar:</b> Luminarie Bar.</p>
+      <h3><i style="background:#38bdf8"></i>❄️ Arctic Circle (noroeste)</h3>
+      <p>Magical Ice Kingdom «Neverland» (esculturas de hielo de Peter Pan), Real Ice Slide (tobogán de hielo de verdad), talleres de escultura en hielo, Bar Ice y las atracciones Ice Mountain, Snow Jet y Après-Ski Party Funhouse. <b>Comer:</b> Explorer's Rest.</p>
+      <h3><i style="background:#a855f7"></i>🎢 Thrillville (centro y este)</h3>
+      <p>The Giant Wheel (la noria), Euro Coaster, Munich Looping, Airborne, Blizzard, Aeronaut Starflyer, Haunted Mansion, The Hangover y The XXL. <b>Comer:</b> el Street Food Village y muchos puestos (Bad Boy Pizza Society, Bang Bang Burger, Basta, Buster's Burgers, Chulo Momo, Crumbled London, Curry on Naan Stop, Hide & Greek, Japanese Chicken Shop, Meathead Mexican, Other Side Fried, Stakehaus, The Mac Factory, We Are Melt, YouBao, After School Cookie Club, Thor's Tipi Bar).</p>
+      <h3><i style="background:#f97316"></i>🍺 Bavarian Village (oeste)</h3>
+      <p>Bavarian Hall (la carpa con música), Spinning Racer (montaña rusa familiar, nueva en 2026) y Wilde Maus XXL Coaster. <b>Comer:</b> bratwurst en las parrillas.</p>
+      <h3><i style="background:#16a34a"></i>🛍️ Market Square (suroeste) · 🌾 sin gluten</h3>
+      <p>El mercado navideño y The Sleigh-By. <b>Comer:</b> <b>Wok Boy (opciones sin gluten)</b>, Burger and Beyond, Duck Shed, Dutch Pancakes, Freewheelin' Pizza, Fuego 1987, The Cheese Wheel, Shawarma Bros, Yorkshire Burrito, Tikka Guys, 3 Bros Burgers, Bagú, Kell's Kitchen, Lil Watan, Macman, Mexitaco, Poptata, Puffin, The Sauce y Uh K Dogs N Juicy.</p>
+      <h3><i style="background:#eab308"></i>🎪 Show Town (sureste)</h3>
+      <p>Gandeys K-Pop Dragon Circus (nuevo en 2026), Christmas by Candlelight y el Traditional Wave Swinger (las sillas voladoras). <b>Bares:</b> Circus Bar y Carousel Bar.</p>
+      <h3><i style="background:#0ea5e9"></i>⛸️ Skater's Corner (sur, junto a vuestra Puerta Azul)</h3>
+      <p>The Ice Rink (la pista de hielo). <b>Bares:</b> Bar Narnia y Le Chalet con el escenario Fire Pit.</p>
+      <p class="note" style="color:#64748b;margin-top:12px">Zonas y atracciones según la web oficial de Winter Wonderland 2026. La web no publica a qué número del mapa corresponde cada atracción, así que aquí van por zonas.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const ov=document.getElementById('ofiv'),img=document.getElementById('ofiImg');let z=1;
+  function setZ(v){z=Math.max(1,Math.min(4,v));img.style.width=(z*100)+'%';}
+  document.getElementById('ofiBtn').onclick=function(){ov.hidden=false;document.body.style.overflow='hidden';try{history.pushState({ofi:1},'');}catch(e){}};
+  function close(fromPop){if(ov.hidden)return;ov.hidden=true;document.body.style.overflow='';setZ(1);if(!fromPop&&history.state&&history.state.ofi)history.back();}
+  document.getElementById('ofiX').onclick=function(){close(false);};
+  window.addEventListener('popstate',function(){close(true);});
+  ov.querySelectorAll('[data-z]').forEach(function(b){b.onclick=function(){setZ(z+(+b.dataset.z));};});
 })();
 </script>
 </body>
