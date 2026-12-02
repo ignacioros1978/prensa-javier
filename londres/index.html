@@ -2270,8 +2270,8 @@
           + leg('⏰', '<b>Hora de recogida: por confirmar.</b> No salía en la captura de la reserva; miradla en la confirmación de MyTransfers.')
           + '</div>'
           + '<div class="tv-card" style="border:3px solid #dc2626"><h4>🆘 Si al llegar algo falla</h4>'
-          + leg('🏠', '<b>Lamington Apartments</b> · oficina abierta de 9:00 a 21:00 (hora de Londres), todos los días.<br><a href="tel:+442039880220" style="font-weight:900;font-size:18px">📞 +44 20 3988 0220</a><br>reservations@lamingtonapartments.com<br>Si llegáis después de las 21:00, las llaves están en una caja de seguridad junto a la puerta de recepción (109 Hammersmith Grove).')
-          + leg('🅱️', '<b>Atención al cliente de Booking, 24 horas:</b> abrid la app de Booking → Reservas → la reserva de Lamington → <b>Ayuda → Llamar</b>. Ahí sale el teléfono correcto para vuestra reserva.<br>⚠️ No llaméis a números de Booking sacados de Google: hay muchos falsos.<br><a href="https://www.booking.com/customer-service.es.html" target="_blank" rel="noopener">Página oficial de atención al cliente</a>')
+          + leg('🏠', '<b>Lamington Apartments</b> · oficina abierta de 9:00 a 21:00 (hora de Londres), todos los días.<br><a href="tel:+442087482645" style="font-weight:900;font-size:18px">📞 +44 20 8748 2645</a> (oficina)<br><a href="tel:+442039880220" style="font-weight:900">📞 +44 20 3988 0220</a> (fuera de horario)<br>reservations@lamingtonapartments.com<br>Si llegáis después de las 21:00, las llaves están en una caja de seguridad junto a la puerta de recepción (109 Hammersmith Grove).')
+          + leg('🅱️', '<b>Atención al cliente de Booking, 24 horas</b> (teléfonos de vuestra confirmación de Booking):<br><a href="tel:+34912768614" style="font-weight:900;font-size:18px">📞 +34 91 27 68 614</a> en español<br><a href="tel:+442033202609" style="font-weight:900">📞 +44 20 3320 2609</a> desde Reino Unido<br>⚠️ No llaméis a números de Booking sacados de Google: hay muchos falsos.<br><a href="https://www.booking.com/customer-service.es.html" target="_blank" rel="noopener">Página oficial de atención al cliente</a>')
           + leg('🔖', 'Confirmación de Booking: está en «🏠 Reserva del alojamiento» (botón naranja del mapa, con el código).')
           + '</div>'
           + '<a class="tv-wa" href="https://wa.me/34911880435" target="_blank" rel="noopener">🟢 Urgencias del traslado por WhatsApp · +34 911 880 435</a>'
@@ -2365,7 +2365,8 @@
             + L('🔑', '<b>Código PIN de Booking:</b> <span style="font-size:20px;font-weight:800">' + entEsc(d.pin) + '</span>')
             + L('👤', '<b>A nombre de:</b> ' + entEsc(d.titular))
             + L('💶', '<b>Total:</b> ' + entEsc(d.total) + '<br>' + entEsc(d.apto) + ' · ' + entEsc(d.iva))
-            + L('🧾', entEsc(d.factura)) + '</div>';
+            + L('🧾', entEsc(d.factura))
+            + (d.refs ? L('🗂️', '<b>Nº de reserva de Lamington (uno por apartamento, «2BED», desde las 16:00):</b><br><span style="font-size:18px;font-weight:800">' + d.refs.map(entEsc).join(' · ') + '</span>') : '') + '</div>';
     }
     async function alojUnlock(pin, box) {
         try { const d = await alojDecrypt(pin); try { localStorage.setItem(ENT_KEY, pin); } catch (e) {} box.innerHTML = alojPrivHtml(d); }
@@ -2384,7 +2385,7 @@
             + L('📍', '109 Hammersmith Grove, Hammersmith and Fulham, Londres W6 0NQ<br><a href="https://www.google.com/maps/dir/?api=1&destination=51.49802,-0.22766" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>')
             + L('📞', 'Alojamiento: <a href="tel:+442087482645">+44 20 8748 2645</a><br>Fuera de horario: <a href="tel:+442039880220">020 3988 0220</a>')
             + L('📅', '<b>Entrada:</b> viernes 4 de diciembre, de 16:00 a 21:00<br><b>Salida:</b> miércoles 9 de diciembre, de 09:00 a 11:00<br>5 noches · 4 apartamentos')
-            + L('🕔', 'Avisamos de que llegamos entre las 17:00 y las 18:00.') + '</div>'
+            + L('🕔', 'Les hemos avisado de que llegamos el viernes hacia las 21:30.') + '</div>'
             + '<div id="aloj-priv"></div>'
             + '<div class="tv-card"><h4>👨‍👩‍👧‍👦 Los 4 apartamentos (2 dormitorios cada uno)</h4>'
             + '<p style="margin:0 0 6px">7 adultos y 9 niños en total. Ninguno incluye comidas.</p>'
@@ -2392,7 +2393,7 @@
             + L('✅', 'Cada uno tiene baño privado, cocina con horno, placa, microondas, lavavajillas, nevera, hervidor y tostadora, lavadora, tendedero, plancha, secador de pelo, calefacción, TV, sofá y mesa de comedor, toallas, ropa de cama y artículos de aseo.')
             + L('📶', 'Wi-Fi gratis. No hay parking.') + '</div>'
             + '<div class="tv-card"><h4>🔑 Llegada y llaves</h4>'
-            + L('🏢', 'La oficina abre de <b>lunes a viernes de 09:00 a 18:00</b>. Hay check-in por tu cuenta: mandan las instrucciones antes de llegar.')
+            + L('🏢', 'Según su web, la oficina abre <b>todos los días de 09:00 a 21:00</b> (la confirmación de Booking decía de lunes a viernes de 09:00 a 18:00). Si se llega después de las 21:00, las llaves quedan en una caja de seguridad junto a la puerta de recepción y mandan el código por correo.')
             + L('🗝️', 'Las llaves se dan a partir de las <b>16:00</b>. Si llegáis antes, guardan el equipaje hasta que el apartamento esté listo.')
             + L('💳', '<b>Depósito de £400</b> (unos 478 €) con tarjeta de crédito al llegar. Lo devuelven al salir, después de revisar el apartamento.')
             + L('⚠️', 'Entrar fuera del horario de oficina tiene un <b>recargo de £50</b>. Cada uno es responsable de sus llaves.')
