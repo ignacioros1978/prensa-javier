@@ -1684,16 +1684,16 @@
         },
 
         {
-            id: 'almuerzo_victoria',
-            name: 'Almuerzo Victoria',
-            address: 'Victoria Station Area, SW1V 1JU',
-            lat: 51.4965,
-            lng: -0.1437,
+            id: 'harrods',
+            name: 'Harrods',
+            address: '87-135 Brompton Rd, Knightsbridge, SW1X 7XL',
+            lat: 51.4994,
+            lng: -0.1632,
             day: 'd3',
-            category: 'interes',
-            emoji: '🍽️',
-            desc: 'Zona de Victoria para comer antes de Winter Wonderland.',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Victoria_station_interior.jpg/640px-Victoria_station_interior.jpg'
+            category: 'tiendas',
+            emoji: '🛍️',
+            desc: 'Los grandes almacenes más famosos de Londres: Toy Kingdom (4.ª planta), Food Halls y escaparates navideños.',
+            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Harrods_London_at_Christmas.jpg/640px-Harrods_London_at_Christmas.jpg'
         },
 
         {
@@ -1921,7 +1921,7 @@
             { move: 'metro', text: 'Vuelta hacia las 17:30, antes de que los niños estén agotados: metro Piccadilly DIRECTO de Covent Garden a Hammersmith, sin trasbordo (unos 20 min; esta estación solo tiene ascensores, ideal con carrito). O taxi negro: unos 30 min y £22–26.' }
           ],
           gf: 'Free From Bakehouse y Khanom Krok (en Borough Market, 100 % sin gluten) · Wagamama Tower Bridge · Bancone (Covent Garden).' },
-        d3: { title: 'Día 3 · Lunes 7 Dic', zone: 'Buckingham · Westminster · Victoria · Hyde Park Winter Wonderland', back: '🚕 Vuelta £13–17 · o metro Piccadilly directo', grad: '#2ecc71,#239b56',
+        d3: { title: 'Día 3 · Lunes 7 Dic', zone: 'Buckingham · Westminster · Harrods · Hyde Park Winter Wonderland', back: '🚕 Vuelta £13–17 · o metro Piccadilly directo', grad: '#2ecc71,#239b56',
           note: '⚠️ HOY SE SALE A LAS 9:15 para coger buen sitio en el Cambio de Guardia (empieza a las 11:00).',
           steps: [
             { t: '09:15', icon: '🚇', title: 'Metro Hammersmith → St James’s Park', text: 'District directo, sin trasbordo (unos 18 min). En «Rutas de Metro» tienes el paso a paso.', metro: 'd3i' },
@@ -1929,13 +1929,13 @@
             { t: '10:00', n: 'buckingham', icon: '👑', title: 'Cambio de Guardia · Buckingham Palace ⭐⭐', text: 'Llegar sobre las 10:00–10:15 para coger sitio junto a las verjas o en el monumento a la Reina Victoria. La ceremonia empieza a las 11:00 y dura unos 45 min. Es gratis. Comprobad el día en el calendario oficial (se confirma unas 6 semanas antes; si llueve mucho puede acortarse).' },
             { move: 'walk', min: 15, text: 'Vuelve por Birdcage Walk, junto a St James’s Park, hasta Parliament Square: el Big Ben aparece al fondo.', from: 'buckingham', to: 'big_ben' },
             { t: '12:00', n: 'big_ben', icon: '🏛️', title: 'Big Ben, Parlamento y Westminster Bridge', text: 'Las fotos más famosas del viaje: el Big Ben, el Parlamento desde Parliament Square y el paseo por Westminster Bridge con el London Eye enfrente.' },
-            { move: 'walk', min: 15, text: 'Por Victoria Street, dejando a la izquierda la Abadía de Westminster, hasta la zona de Victoria.', from: 'big_ben', to: 'almuerzo_victoria' },
-            { t: '13:15', n: 'almuerzo_victoria', icon: '🍽️', title: 'Comida en Victoria / Pimlico', text: 'Zona tranquila y con precios razonables. Sin gluten: Al Duca (italiano) o Casa do Frango.' },
-            { move: 'taxi', text: 'A Hyde Park Corner: taxi unos 10 min (≈£10) o 20 min andando por Grosvenor Place. Entrad al parque: Winter Wonderland está a unos 10 min.', from: 'almuerzo_victoria', to: 'hyde_park' },
-            { t: '15:00', n: 'hyde_park', icon: '🎡', title: 'Hyde Park Winter Wonderland ⭐⭐', mapa: 'winter-wonderland/', text: 'Toda la tarde aquí. Noria, pista de hielo, atracciones y más de 100 puestos. Entradas RESERVADAS para todos, entrar de 15:00 a 16:00: Ros García (con 4 pases ilimitados de Santa Land) y Ros Pérez, Ros Santa y Ros Bro (12 entradas). Están en 🎟️ Entradas. La pista de hielo va aparte.', today: '10:00–22:00 · entrar de 15:00 a 16:00', tickets: 'hyde_park' },
+            { move: 'metro', text: 'Metro de Westminster a Knightsbridge: Jubilee 1 parada hasta Green Park y allí Piccadilly 2 paradas (unos 20 min con el cambio). O taxi negro: unos 15 min y £12–15 por taxi.', from: 'big_ben', to: 'harrods' },
+            { t: '13:15', n: 'harrods', icon: '🛍️', title: 'Harrods · comida, Toy Kingdom y Food Halls ⭐', text: 'Comida rápida en los Food Halls o por Knightsbridge y después la juguetería (Toy Kingdom, 4.ª planta) y los escaparates navideños. ⚠️ Salid como muy tarde a las 15:30: la entrada a Winter Wonderland es de 15:00 a 16:00.', today: 'lunes 10:00–21:00' },
+            { move: 'walk', min: 15, text: 'Por la calle Knightsbridge hacia Hyde Park Corner y entrad al parque. La Puerta Azul (sur) está a unos 15 min; la entrada vale por cualquier puerta.', from: 'harrods', to: 'hyde_park' },
+            { t: '15:45', n: 'hyde_park', icon: '🎡', title: 'Hyde Park Winter Wonderland ⭐⭐', mapa: 'winter-wonderland/', text: 'Toda la tarde aquí. Noria, pista de hielo, atracciones y más de 100 puestos. Entradas RESERVADAS para todos, entrar de 15:00 a 16:00: Ros García (con 4 pases ilimitados de Santa Land) y Ros Pérez, Ros Santa y Ros Bro (12 entradas). Están en 🎟️ Entradas. La pista de hielo va aparte.', today: '10:00–22:00 · entrar de 15:00 a 16:00', tickets: 'hyde_park' },
             { move: 'taxi', text: 'Vuelta en taxi desde Hyde Park Corner a Hammersmith: unos 15 min y £13–17. O metro: Piccadilly DIRECTO de Hyde Park Corner a Hammersmith, sin trasbordo (unos 15 min; en «Rutas de Metro», botón Vuelta).', metro: 'd3v' }
           ],
-          gf: 'Al Duca (Willow Place, Victoria): italiano con amplio menú sin gluten · Casa do Frango Victoria.' },
+          gf: 'Comida en Knightsbridge, junto a Harrods · En Winter Wonderland: Wok Boy (Market Square) con opciones sin gluten.' },
         d4: { title: 'Día 4 · Martes 8 Dic', zone: 'Notting Hill · Kensington · Royal Albert Hall · Harrods · Battersea', back: '🚕 Vuelta £13–15', grad: '#9b59b6,#7d3c98',
           steps: [
             { t: '09:30', icon: '🚇', title: 'Metro Hammersmith → Notting Hill Gate', text: 'District hasta Earl’s Court y allí otro tren de la District que ponga Edgware Road (unos 18 min). En «Rutas de Metro» tienes el paso a paso.', metro: 'd4i' },
