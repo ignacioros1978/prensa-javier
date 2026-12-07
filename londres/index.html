@@ -1763,44 +1763,11 @@
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Portobello_Road_Market%2C_London.jpg/640px-Portobello_Road_Market%2C_London.jpg'
         },
 
-        {
-            id: 'kensington',
-            name: 'Kensington Gardens & Palace',
-            address: 'Kensington Gardens, W2 2UE',
-            lat: 51.5050,
-            lng: -0.1880,
-            day: 'd4',
-            category: 'interes',
-            emoji: '🌳',
-            desc: 'Jardines reales y palacio de Diana con silencio invernal.',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Kensington_Palace_front_sunset.jpg/640px-Kensington_Palace_front_sunset.jpg'
-        },
+        
 
-        {
-            id: 'royal_albert',
-            name: 'Royal Albert Hall',
-            address: 'Kensington Gore, SW7 2AP',
-            lat: 51.5009,
-            lng: -0.1774,
-            day: 'd4',
-            category: 'interes',
-            emoji: '🏛️',
-            desc: 'Icónica sala de conciertos victoriana con frisos dorados.',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Royal_Albert_Hall_from_Kensington_Gardens.jpg/640px-Royal_Albert_Hall_from_Kensington_Gardens.jpg'
-        },
+        
 
-        {
-            id: 'almuerzo_skensington',
-            name: 'Almuerzo South Kensington',
-            address: 'South Kensington, SW7 2AR',
-            lat: 51.4941,
-            lng: -0.1748,
-            day: 'd4',
-            category: 'interes',
-            emoji: '🍽️',
-            desc: 'Restaurantes cerca de South Kensington para almorzar antes de Harrods.',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/South_Kensington_tube_station.jpg/640px-South_Kensington_tube_station.jpg'
-        },
+        
 
         {
             id: 'harrods_toy',
@@ -1813,6 +1780,18 @@
             emoji: '🧸',
             desc: 'La juguetería más famosa del mundo dentro de Harrods · 4.ª planta.',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Harrods_London_at_Christmas.jpg/640px-Harrods_London_at_Christmas.jpg'
+        },
+
+        {
+            id: 'westfield',
+            name: 'Westfield London (Shepherd\'s Bush)',
+            address: 'Ariel Way, London W12 7GF',
+            lat: 51.5072,
+            lng: -0.2213,
+            day: 'd4',
+            category: 'tiendas',
+            emoji: '🛍️',
+            desc: 'Centro comercial enorme y cubierto, a 10 min en taxi del apartamento, con muchos restaurantes. Opción de tarde del martes.'
         },
 
         {
@@ -1950,24 +1929,18 @@
             { move: 'taxi', text: 'Vuelta en taxi desde Hyde Park Corner a Hammersmith: unos 15 min y £13–17. O metro: Piccadilly DIRECTO de Hyde Park Corner a Hammersmith, sin trasbordo (unos 15 min; en «Rutas de Metro», botón Vuelta).', metro: 'd3v' }
           ],
           gf: 'Comida en Knightsbridge, junto a Harrods · En Winter Wonderland: Wok Boy (Market Square) con opciones sin gluten.' },
-        d4: { title: 'Día 4 · Martes 8 Dic', zone: 'Notting Hill · Kensington · Royal Albert Hall · Harrods · Battersea', back: '🚕 Vuelta £13–15', grad: '#9b59b6,#7d3c98',
+        d4: { title: 'Día 4 · Martes 8 Dic', zone: 'Notting Hill · Battersea · Harrods · tarde a elegir', back: '🚕 Hoy todo en taxi', grad: '#9b59b6,#7d3c98',
+          note: '🚕 Hoy todo en taxi y salida a las 9:00. Con 17 personas, 3–4 taxis negros (caben 5–6 por taxi). Precios por taxi, aproximados.',
           steps: [
-            { t: '09:30', icon: '🚇', title: 'Metro Hammersmith → Notting Hill Gate', text: 'District hasta Earl’s Court y allí otro tren de la District que ponga Edgware Road (unos 18 min). En «Rutas de Metro» tienes el paso a paso.', metro: 'd4i' },
-            { move: 'walk', min: 3, text: 'Sigue los carteles «Portobello Road» y baja por Pembridge Road.', to: 'portobello' },
-            { t: '09:45', n: 'portobello', icon: '🏘️', title: 'Portobello Road y Notting Hill', mapa: 'mapa-portobello/', text: 'Casas de colores. Los martes el mercado es pequeño (el grande es el sábado). Desayuno sin gluten en Libby’s (Ledbury Rd, a 5 min).' },
-            { move: 'walk', min: 20, text: 'Vuelve a Notting Hill Gate, baja por Kensington Church Street y entra en Kensington Gardens; el palacio queda a la derecha.', from: 'portobello', to: 'kensington' },
-            { t: '11:00', n: 'kensington', icon: '🌳', title: 'Kensington Gardens y Kensington Palace', text: 'Jardines gratis, el estanque redondo y el palacio por fuera. Por dentro en invierno suele abrir solo de miércoles a domingo.' },
-            { move: 'walk', min: 12, text: 'Cruza los jardines hacia el sur hasta el Albert Memorial (el monumento dorado); el Royal Albert Hall está enfrente.', from: 'kensington', to: 'royal_albert' },
-            { t: '12:15', n: 'royal_albert', icon: '🎶', title: 'Royal Albert Hall y Albert Memorial', text: 'La sala de conciertos redonda de ladrillo rojo (1871) y el monumento dorado enfrente.' },
-            { move: 'walk', min: 10, text: 'Baja por Exhibition Road (pasarás junto a los museos) hasta South Kensington.', from: 'royal_albert', to: 'almuerzo_skensington' },
-            { t: '13:15', n: 'almuerzo_skensington', icon: '🍽️', title: 'Comida en South Kensington', text: 'Old Brompton Road y alrededores: buenas opciones y precios razonables. Sin gluten: Zizzi Kensington.' },
-            { move: 'walk', min: 15, text: 'Por Brompton Road hasta Harrods, viendo escaparates navideños.', from: 'almuerzo_skensington', to: 'harrods_toy' },
-            { t: '14:30', n: 'harrods_toy', icon: '🛍️', title: 'Harrods entero · Toy Kingdom, Food Halls y fachada ⭐', text: 'Hoy toca Harrods completo: el Toy Kingdom (4.ª planta), los Food Halls de la planta baja, los escaparates navideños y la fachada con miles de bombillas, que luce al anochecer (sobre las 15:50). Calculad 1 h – 1 h 30 con calma.', today: 'martes 10:00–21:00' },
-            { move: 'taxi', text: 'A Battersea en taxi: unos 15 min (≈£10–15). Andando son unos 40 min: no merece la pena.', from: 'harrods_toy', to: 'battersea' },
-            { t: '16:15', n: 'battersea', icon: '⚡', title: 'Battersea Power Station · mercadillo navideño ⭐⭐', mapa: 'mapa-battersea/', text: 'La antigua central eléctrica iluminada junto al río, con tiendas y mercadillo navideño.', today: 'mercadillo 11:00–20:00' },
-            { move: 'taxi', text: 'Taxi de Battersea a Hammersmith: unos 15 min y £13–15.' }
+            { t: '09:00', icon: '🚕', title: 'Taxi del apartamento a Notting Hill', text: 'Taxis negros desde Hammersmith Grove o King Street hasta Portobello Road (decid «Portobello Road, Pembridge Road end»). Unos 15 min y £12–16 por taxi.' },
+            { t: '09:15', n: 'portobello', icon: '🏘️', title: 'Portobello Road y Notting Hill', mapa: 'mapa-portobello/', text: 'Casas de colores casi sin gente, ideal para fotos. Los martes el mercado es pequeño (el grande es el sábado) y a primera hora algunos puestos aún están montando. Desayuno sin gluten en Libby’s (Ledbury Rd, a 5 min).' },
+            { move: 'taxi', text: 'Taxi de Notting Hill a Battersea Power Station: unos 25 min y £20–28 por taxi. Decid «Battersea Power Station, main entrance».', from: 'portobello', to: 'battersea' },
+            { t: '10:45', n: 'battersea', icon: '⚡', title: 'Battersea Power Station · mercadillo navideño y comida ⭐⭐', mapa: 'mapa-battersea/', text: 'La antigua central eléctrica junto al río. Las tiendas de dentro abren a las 10:00 y el mercadillo navideño a las 11:00. Comida temprana aquí, hacia las 12:00, antes de que se llene: dentro hay muchos restaurantes.', today: 'tiendas 10:00 · mercadillo 11:00–20:00' },
+            { move: 'taxi', text: 'Taxi de Battersea a Harrods: unos 15 min y £12–16 por taxi.', from: 'battersea', to: 'harrods_toy' },
+            { t: '13:00', n: 'harrods_toy', icon: '🛍️', title: 'Harrods · Toy Kingdom, Food Halls y escaparates ⭐', text: 'El Toy Kingdom (4.ª planta), los Food Halls de la planta baja y los escaparates navideños. Calculad hora y media o dos horas.', today: 'martes 10:00–21:00' },
+            { t: '15:00', icon: '🎯', title: 'Tarde a elegir sobre la marcha', text: '1) M&M’s y Leicester Square: taxi desde Harrods unos 20 min (£15–20). Al anochecer (sobre las 15:50) se encienden las luces, el mercadillo y la pista de hielo. Vuelta: Piccadilly directa de Leicester Square a Hammersmith (unos 20 min) o taxi (unos 25 min, £22–26). · 2) Hamleys (Regent Street): taxi unos 20 min (£15–20). Siete plantas de juguetes (martes hasta las 20:00) y los ángeles de Regent Street encendidos. Vuelta en taxi (unos 25 min, £22–26). · 3) Westfield London (Shepherd’s Bush, al lado de casa): taxi unos 20 min (£18–22). Centro comercial enorme y cubierto, con muchos sitios para cenar. Vuelta: taxi de 10 min (£8–12) o unos 20 min andando.' }
           ],
-          gf: 'Libby’s Bakery (Notting Hill, 100 % sin gluten) · Los Mochis (Notting Hill, 100 % sin gluten) · Zizzi Kensington.' }
+          gf: 'Libby’s Bakery (Notting Hill, 100 % sin gluten) · Los Mochis (Notting Hill, 100 % sin gluten).' }
     };
 
     // Números del mapa = orden de las paradas en ITIN
