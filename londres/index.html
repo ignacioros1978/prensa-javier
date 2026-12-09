@@ -347,6 +347,19 @@
         .tk-row { display:flex; gap:10px; }
         .tk-a { flex:1; display:flex; align-items:center; justify-content:center; min-height:48px; border-radius:12px; background:#1d4ed8; color:#fff; font-weight:800; text-decoration:none; }
         .tk-tip { margin-top:12px; font-weight:700; color:#334155; }
+        .hb4 .hb4wide { grid-column: 1 / -1; background:#f59e0b; color:#1f2937; }
+        .rv { display:flex; flex-direction:column; gap:16px; font-size:16px; color:#1f2937; }
+        .rv .rvl { font-weight:800; display:block; margin-bottom:6px; }
+        .rv input[type=text], .rv textarea { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:12px; border:2px solid #cbd5e1; border-radius:12px; }
+        .rv textarea { min-height:110px; resize:vertical; }
+        .rv-stars { display:flex; gap:6px; }
+        .rv-stars button { width:52px; height:52px; border-radius:12px; border:2px solid #e2e8f0; background:#fff; font-size:30px; line-height:1; cursor:pointer; color:#cbd5e1; }
+        .rv-stars button.on { color:#f59e0b; border-color:#f59e0b; background:#fffbeb; }
+        .rv-chips { display:flex; flex-wrap:wrap; gap:8px; }
+        .rv-chips label { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:2px solid #e2e8f0; border-radius:999px; background:#fff; cursor:pointer; font-weight:600; }
+        .rv-chips input { width:20px; height:20px; }
+        .rv-send { min-height:56px; border:0; border-radius:14px; background:#25D366; color:#063; font:inherit; font-size:18px; font-weight:900; cursor:pointer; }
+        .rv-note { font-size:14px; color:#64748b; margin:0; }
         .hb4 { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
         .hb4b { display:flex; align-items:center; justify-content:center; gap:6px; min-height:50px; padding:6px 8px; border:0; border-radius:14px; color:#fff; text-decoration:none; font-weight:800; font-size:15px; line-height:1.15; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.25); cursor:pointer; font-family:inherit; }
         .en-lock { text-align:center; padding:24px 8px; }
@@ -1065,6 +1078,7 @@
             <button type="button" onclick="openTravel()" class="hb4b" style="background:#1d4ed8">✈️ Vuelos y traslados</button>
             <button type="button" onclick="openSeguro()" class="hb4b" style="background:#15803d">🛡️ Seguro de viaje</button>
             <button type="button" onclick="openEntradas()" class="hb4b" style="background:#7c3aed">🎟️ Entradas</button>
+            <button type="button" onclick="openValorar()" class="hb4b hb4wide">⭐ Valorar el viaje y la app</button>
         </div>
     </header>
 
@@ -2005,6 +2019,48 @@
         if (!fromPop && history.state && history.state.dayFull) history.back();
     };
     // ── Pantalla de información (entradas / vuelos y traslados) ─────────
+
+    // ⭐ Valoración: se envía por WhatsApp a Ignacio (sin servidor)
+    const RV = { app: 0, viaje: 0 };
+    function rvStars(k) {
+        let h = '<div class="rv-stars" role="radiogroup" aria-label="Puntuación">';
+        for (let i = 1; i <= 5; i++) h += '<button type="button" role="radio" aria-checked="false" aria-label="' + i + ' de 5" data-k="' + k + '" data-v="' + i + '" onclick="rvSet(this)">★</button>';
+        return h + '</div>';
+    }
+    window.rvSet = function(btn) {
+        const k = btn.dataset.k, v = +btn.dataset.v; RV[k] = v;
+        btn.parentNode.querySelectorAll('button').forEach(b => { const on = +b.dataset.v <= v; b.classList.toggle('on', on); b.setAttribute('aria-checked', +b.dataset.v === v ? 'true' : 'false'); });
+    };
+    window.openValorar = function() {
+        RV.app = 0; RV.viaje = 0;
+        const fav = ['Itinerario por días', 'Mapa', 'Rutas de metro', 'Entradas', 'Vuelos y traslados', 'Winter Wonderland', 'Sin gluten'];
+        let h = '<div class="rv">'
+          + '<p class="rv-note">¡Gracias por usar la app del viaje! Tu opinión le llega a Ignacio por WhatsApp.</p>'
+          + '<div><label class="rvl" for="rv-name">Tu nombre o tu familia</label><input type="text" id="rv-name" autocomplete="name" placeholder="Ej.: Ros Santa"></div>'
+          + '<div><span class="rvl">¿Qué nota le das a la app?</span>' + rvStars('app') + '</div>'
+          + '<div><span class="rvl">¿Y al viaje en general?</span>' + rvStars('viaje') + '</div>'
+          + '<div><span class="rvl">¿Qué te ha resultado más útil?</span><div class="rv-chips">'
+          + fav.map(f => '<label><input type="checkbox" value="' + f + '"> ' + f + '</label>').join('') + '</div></div>'
+          + '<div><label class="rvl" for="rv-com">¿Algún comentario o algo que mejorarías?</label><textarea id="rv-com"></textarea></div>'
+          + '<button type="button" class="rv-send" onclick="rvSend()">📲 Enviar por WhatsApp</button>'
+          + '<p class="rv-note">Se abrirá WhatsApp con el mensaje ya escrito: solo tienes que darle a enviar.</p>'
+          + '</div>';
+        openInfo('⭐ Valorar el viaje', h);
+    };
+    window.rvSend = function() {
+        const st = n => n ? '★'.repeat(n) + '☆'.repeat(5 - n) + ' (' + n + '/5)' : 'sin nota';
+        const name = (document.getElementById('rv-name').value || '').trim();
+        const favs = [...document.querySelectorAll('.rv-chips input:checked')].map(i => i.value);
+        const com = (document.getElementById('rv-com').value || '').trim();
+        if (!RV.app && !RV.viaje && !com) { alert('Pon al menos una nota o un comentario 🙂'); return; }
+        const txt = '⭐ Valoración del viaje a Londres' + (name ? ' · ' + name : '')
+          + '\nApp: ' + st(RV.app)
+          + '\nViaje: ' + st(RV.viaje)
+          + (favs.length ? '\nLo más útil: ' + favs.join(', ') : '')
+          + (com ? '\nComentario: ' + com : '');
+        const n = ['34', '663', '073', '188'].join('');
+        window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    };
     function openInfo(title, html) {
         const ov = document.getElementById('info-full');
         ov.querySelector('.if-title').textContent = title;
