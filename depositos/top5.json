@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-07T08:41:45+01:00",
- "fechaTexto": "lunes 7 de diciembre",
+ "actualizado": "2026-12-14T08:41:28+01:00",
+ "fechaTexto": "lunes 14 de diciembre",
  "estado": "ok",
  "top": [],
  "anteriores": [
@@ -35,8 +35,7 @@
  ],
  "fuentes": [
   "helpmycash.com",
-  "rankia.com",
-  "myinvestor.es"
+  "rankia.com"
  ],
- "nota": "Hoy tampoco se ha podido actualizar el ranking: en esta revisión automática no estaba disponible la herramienta para abrir páginas web, y las búsquedas solo devolvían títulos de artículos y páginas, sin el detalle de cada depósito (TAE vigente, plazo, TIN, importes y requisitos). Entre esos títulos, Rankia anunciaba que SME Bank sube al 3,71 % TAE a un año (banco lituano sin IBAN español, así que no entraría), y la web de MyInvestor seguía titulando su página de depósitos «Depósitos al 3 % TAE», sin indicar plazos ni condiciones. Para no publicar datos sin verificar, el ranking queda vacío hasta la próxima revisión."
+ "nota": "Hoy no se ha podido actualizar el ranking: en esta revisión automática no se pudo abrir ninguna página web (la herramienta para leer páginas quedó bloqueada), y las búsquedas solo devuelven títulos, sin el detalle de cada depósito (TIN, importes, requisitos). Entre esos títulos, Rankia anuncia un nuevo depósito a 12 meses de Self Bank al 3,15 % TAE sin vinculación (banco español, candidato a entrar) y que SME Bank sube al 3,80 % a un año (banco lituano sin IBAN español, no entraría). Para no publicar datos sin verificar, el ranking queda vacío hasta la próxima revisión."
 }
