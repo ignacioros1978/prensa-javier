@@ -1,8 +1,87 @@
 {
- "actualizado": "2026-12-14T08:41:28+01:00",
- "fechaTexto": "lunes 14 de diciembre",
+ "actualizado": "2026-12-21T08:41:33+01:00",
+ "fechaTexto": "lunes 21 de diciembre",
  "estado": "ok",
- "top": [],
+ "top": [
+  {
+   "banco": "EBN Banco",
+   "producto": "Depósito Sinycon Plus a 12 meses",
+   "tae": 3.3,
+   "tin": 3.26,
+   "plazoMeses": 12,
+   "plazoTexto": "12 meses",
+   "minimo": 5000,
+   "maximo": 400000,
+   "condiciones": "Sin nómina ni vinculaciones; hay que abrir la Cuenta Remunerada de EBN (sin comisiones). No se puede cancelar antes del vencimiento.",
+   "garantia": "Fondo de Garantía de Depósitos de España (100.000 €)",
+   "pais": "España",
+   "url": "https://www.ebnbanco.com/ahorro/deposito-sinycon-plus/",
+   "fuente": "web de EBN Banco",
+   "nota": "3,30 % TAE con intereses trimestrales (3,26 % TAE si se cobran al vencimiento). Otros plazos: 6 meses al 3,05 %, 3 meses al 3,00 %, 36 meses al 2,80 %."
+  },
+  {
+   "banco": "Miralta Bank",
+   "producto": "Depósito a 36 meses",
+   "tae": 3.2,
+   "plazoMeses": 36,
+   "plazoTexto": "36 meses",
+   "minimo": 15000,
+   "condiciones": "Sin condiciones indicadas en la fuente; mínimo 15.000 €",
+   "garantia": "Fondo de Garantía de Depósitos de España (100.000 €)",
+   "pais": "España",
+   "url": "https://www.rankia.com/blog/mejores-depositos/7589976-mejores-depositos-bancarios-diciembre-2026",
+   "fuente": "rankia.com (17/12/2026)",
+   "nota": "No se ha podido comprobar en la web de Miralta Bank. HelpMyCash también lo cita (24 meses al 3,10 % y 12 meses al 3,00 %)."
+  },
+  {
+   "banco": "Self Bank",
+   "producto": "Depósito a 12 meses (nuevos saldos)",
+   "tae": 3.15,
+   "tin": 3.11,
+   "plazoMeses": 12,
+   "plazoTexto": "12 meses",
+   "minimo": 6000,
+   "maximo": 1000000,
+   "condiciones": "Solo dinero nuevo traído de otra entidad (clientes nuevos o actuales); hay que tener la Cuenta Self. Si no se cumple, baja al 3,02 % TAE.",
+   "garantia": "Fondo de Garantía de Depósitos de España (100.000 €)",
+   "pais": "España",
+   "url": "https://www.selfbank.es/ahorrar/depositos/deposito-12-meses-nuevos-clientes",
+   "fuente": "web de Self Bank",
+   "nota": "Permite cancelar antes (se pierde el interés del trimestre en curso). Sin dinero nuevo, el de 12 meses da 2,75 % TAE."
+  },
+  {
+   "banco": "Banca March (Avantio)",
+   "producto": "Depósito Flexible Avantio a 12 meses",
+   "tae": 3.1,
+   "tin": 3.1,
+   "plazoMeses": 12,
+   "plazoTexto": "12 meses",
+   "minimo": 30000,
+   "maximo": 300000,
+   "condiciones": "Solo nuevos clientes dados de alta online; requiere Cuenta Digital Avantio (75 € semestrales de comisión si no se mantienen 10.000 € invertidos). Oferta hasta el 31/01/2027.",
+   "garantia": "Fondo de Garantía de Depósitos de España (100.000 €)",
+   "pais": "España",
+   "url": "https://avantio.bancamarch.es/es/cuentas-y-depositos/deposito-12-meses/",
+   "fuente": "web de Banca March (Avantio)",
+   "nota": "El título de la página dice 2,80 % TAE, pero el texto de la oferta dice 3,10 % (coincide con HelpMyCash). Cancelación anticipada al 1,51 % TAE."
+  },
+  {
+   "banco": "WiZink",
+   "producto": "Depósito a plazo fijo 12 meses",
+   "tae": 3.0,
+   "tin": 2.967,
+   "plazoMeses": 12,
+   "plazoTexto": "12 meses",
+   "minimo": 5000,
+   "maximo": 100000,
+   "condiciones": "Solo dinero procedente de otra entidad",
+   "garantia": "Fondo de Garantía de Depósitos de España (100.000 €)",
+   "pais": "España",
+   "url": "https://www.wizink.es/public/productos-ahorro/deposito-plazo-fijo",
+   "fuente": "web de WiZink",
+   "nota": "Otros plazos: 18 meses al 2,85 % y 36 meses al 2,60 % TAE. Empata con el depósito Bienvenida de ING (3,00 % a 3 meses, solo nuevos clientes, según Rankia)."
+  }
+ ],
  "anteriores": [
   {
    "fechaTexto": "lunes 26 de octubre",
@@ -34,8 +113,12 @@
   }
  ],
  "fuentes": [
+  "rankia.com",
   "helpmycash.com",
-  "rankia.com"
+  "web de EBN Banco",
+  "web de Self Bank",
+  "web de Banca March (Avantio)",
+  "web de WiZink"
  ],
- "nota": "Hoy no se ha podido actualizar el ranking: en esta revisión automática no se pudo abrir ninguna página web (la herramienta para leer páginas quedó bloqueada), y las búsquedas solo devuelven títulos, sin el detalle de cada depósito (TIN, importes, requisitos). Entre esos títulos, Rankia anuncia un nuevo depósito a 12 meses de Self Bank al 3,15 % TAE sin vinculación (banco español, candidato a entrar) y que SME Bank sube al 3,80 % a un año (banco lituano sin IBAN español, no entraría). Para no publicar datos sin verificar, el ranking queda vacío hasta la próxima revisión."
+ "nota": "Solo bancos con IBAN español. Quedan fuera depósitos con TAE más alta de bancos extranjeros o contratados vía Raisin (Mano Bankas 3,92 %, SME Bank 3,90 %, Bank DiMare 4,00 % a 36 meses, HoistSpar y BluOr 3,80 %), el combinado con fondos de EBN y bancos con IBAN español dudoso (Volkswagen Bank, Renault Bank, Banca Sistema)."
 }
