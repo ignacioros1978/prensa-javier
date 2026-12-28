@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-21T08:41:33+01:00",
- "fechaTexto": "lunes 21 de diciembre",
+ "actualizado": "2026-12-28T08:41:32+01:00",
+ "fechaTexto": "lunes 28 de diciembre",
  "estado": "ok",
  "top": [
   {
@@ -17,7 +17,7 @@
    "pais": "España",
    "url": "https://www.ebnbanco.com/ahorro/deposito-sinycon-plus/",
    "fuente": "web de EBN Banco",
-   "nota": "3,30 % TAE con intereses trimestrales (3,26 % TAE si se cobran al vencimiento). Otros plazos: 6 meses al 3,05 %, 3 meses al 3,00 %, 36 meses al 2,80 %."
+   "nota": "3,30 % TAE con intereses trimestrales (3,26 % TAE si se cobran al vencimiento). Otros plazos: 3 meses al 3,00 %, 6 meses al 3,05 %, 24 y 36 meses al 2,80 % (48 meses al 3,40 %, fuera del plazo máximo de 36 meses)."
   },
   {
    "banco": "Miralta Bank",
@@ -30,8 +30,8 @@
    "garantia": "Fondo de Garantía de Depósitos de España (100.000 €)",
    "pais": "España",
    "url": "https://www.rankia.com/blog/mejores-depositos/7589976-mejores-depositos-bancarios-diciembre-2026",
-   "fuente": "rankia.com (17/12/2026)",
-   "nota": "No se ha podido comprobar en la web de Miralta Bank. HelpMyCash también lo cita (24 meses al 3,10 % y 12 meses al 3,00 %)."
+   "fuente": "rankia.com (actualizado 23/12/2026)",
+   "nota": "No se ha podido comprobar en la web de Miralta Bank ni en la ficha de HelpMyCash. HelpMyCash (16/12/2026) lo cita con 24 meses al 3,10 % y 12 meses al 3,00 %."
   },
   {
    "banco": "Self Bank",
@@ -63,7 +63,7 @@
    "pais": "España",
    "url": "https://avantio.bancamarch.es/es/cuentas-y-depositos/deposito-12-meses/",
    "fuente": "web de Banca March (Avantio)",
-   "nota": "El título de la página dice 2,80 % TAE, pero el texto de la oferta dice 3,10 % (coincide con HelpMyCash). Cancelación anticipada al 1,51 % TAE."
+   "nota": "El título de la página dice 2,80 % TAE, pero el texto de la oferta dice 3,10 % (coincide con HelpMyCash). Cancelación anticipada al 1,51 % TAE. La misma página anuncia un Depósito Bonificado Avantio a 12 meses al 3,50 % TAE cuyas condiciones no se han comprobado."
   },
   {
    "banco": "WiZink",
@@ -79,10 +79,17 @@
    "pais": "España",
    "url": "https://www.wizink.es/public/productos-ahorro/deposito-plazo-fijo",
    "fuente": "web de WiZink",
-   "nota": "Otros plazos: 18 meses al 2,85 % y 36 meses al 2,60 % TAE. Empata con el depósito Bienvenida de ING (3,00 % a 3 meses, solo nuevos clientes, según Rankia)."
+   "nota": "Otros plazos: 18 meses al 2,85 %, 25 meses al 2,10 % y 36 meses al 2,60 % TAE. Empata con el depósito Bienvenida de ING (3,00 % a 3 meses, solo nuevos clientes, máximo 50.000 €, según Rankia)."
   }
  ],
  "anteriores": [
+  {
+   "fechaTexto": "lunes 21 de diciembre",
+   "mejor": {
+    "banco": "EBN Banco",
+    "tae": 3.3
+   }
+  },
   {
    "fechaTexto": "lunes 26 de octubre",
    "mejor": {
@@ -120,5 +127,5 @@
   "web de Banca March (Avantio)",
   "web de WiZink"
  ],
- "nota": "Solo bancos con IBAN español. Quedan fuera depósitos con TAE más alta de bancos extranjeros o contratados vía Raisin (Mano Bankas 3,92 %, SME Bank 3,90 %, Bank DiMare 4,00 % a 36 meses, HoistSpar y BluOr 3,80 %), el combinado con fondos de EBN y bancos con IBAN español dudoso (Volkswagen Bank, Renault Bank, Banca Sistema)."
+ "nota": "Solo bancos con IBAN español. Quedan fuera depósitos con TAE más alta de bancos extranjeros o contratados vía Raisin (Bank DiMare 4,00 % a 36 meses, SME Bank 3,90 %, HoistSpar, BluOr y Fjord Bank 3,80 %, Mano Bankas 3,75 %, Ferratum 3,70 %), el combinado con fondos de EBN (3,50 %) y bancos con IBAN español dudoso (Renault Bank 3,65 %, Volkswagen Bank 3,50 %, Banca Sistema 3,55 %)."
 }
